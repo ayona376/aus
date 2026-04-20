@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Austin!</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@600&display=swap');
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4, #ffd1ff);
+            background-size: 400% 400%;
+            animation: gradientBG 10s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+            z-index: 10;
+            position: relative;
+        }
+
+        /* common text styling */
+        h1, h2, h3, p {
+             font-family: 'Dancing Script', cursive;
+        }
+
+        /* --- Page 1 --- */
+        #first-page h1 {
+            font-size: 4rem;
+            color: #d4005d;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.1);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .btn {
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+            display: none; /* Initially hidden */
+            transition: transform 0.3s, background 0.3s;
+            z-index: 20;
+        }
+
+        .btn:hover { transform: scale(1.1); background: #e03a5a; }
+
+        /* --- Page 2 --- */
+        #second-page {
+            display: none;
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 15;
+        }
+
+        .floating-wish {
+            position: absolute;
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+            opacity: 0;
+            white-space: nowrap;
+        }
+
+        /* Different colors for wishes */
+        .color-1 { color: #fff; }
+        .color-2 { color: #ffeb3b; }
+        .color-3 { color: #e91e63; }
+        .color-4 { color: #03a9f4; }
+        .color-5 { color: #4caf50; }
+
+        @keyframes floatWish {
+            0% { transform: translate(-100px, 100vh) scale(0.5); opacity: 0; }
+            10% { opacity: 1; transform: translate(50px, 80vh) scale(1); }
+            90% { opacity: 1; transform: translate(150px, 10vh) scale(1); }
+            100% { transform: translate(300px, -10vh) scale(0.8); opacity: 0; }
+        }
+
+        /* --- Quiz Section --- */
+        #quiz-container {
+            display: none;
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            z-index: 30;
+            width: 80%; max-width: 400px;
+            transition: transform 0.5s ease-out;
+        }
+
+        #quiz-container.pop-in {
+            display: block;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        #quiz-question {
+            font-size: 2rem;
+            color: #d4005d;
+            margin-bottom: 20px;
+        }
+
+        #options-container {
+            display: none;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .quiz-option {
+            background: #fff;
+            color: #d4005d;
+            border: 2px solid #ff4d6d;
+            padding: 10px;
+            font-size: 1.1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .quiz-option:hover { background: #fee2e9; }
+
+        /* --- Final Message Section --- */
+        #final-msg-container {
+            display: none;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        #final-text {
+            font-size: 2.5rem;
+            color: #ff4d6d;
+            margin: 10px 0;
+        }
+
+        #final-wishes {
+            display: none;
+            font-size: 3rem;
+            background: linear-gradient(to right, #ff0000, #fffb00, #00ffd5, #7a00ff, #ff0000);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: rainbow 3s linear infinite;
+        }
+
+        @keyframes rainbow {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+
+        /* Background Floaters (flowers, hearts, etc.) */
+        .background-floater {
+            position: fixed;
+            top: -10%;
+            z-index: 1;
+            user-select: none;
+            pointer-events: none;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="background-elements"></div>
+
+    <div id="first-page" class="container">
+        <h1>Happy Birthday Austin 🎂</h1>
+        <button id="click-me" class="btn" onclick="startFloatingWishes()">Ithu Click Cheyyamo?</button>
+    </div>
+
+    <div id="second-page">
+        <div id="wishes-area"></div>
+
+        <div id="quiz-container">
+            <h2 id="quiz-question">Ninak ethra varsham koode jeevikanam?</h2>
+            <div id="options-container">
+                <button class="quiz-option" onclick="handleQuizAnswer(50)">1. 50 year</button>
+                <button class="quiz-option" onclick="handleQuizAnswer(70)">2. 70 year</button>
+                <button class="quiz-option" onclick="handleQuizAnswer(100)">3. 100 year</button>
+            </div>
+            <p id="try-again-text" style="color: red; display: none;">Try again!</p>
+        </div>
+
+        <div id="final-msg-container">
+            <div id="final-text"></div>
+            <h1 id="final-wishes">Best Wishes from Ayona</h1>
+        </div>
+    </div>
+
+    <script>
+        const wishesArea = document.getElementById('wishes-area');
+        const bgElements = document.getElementById('background-elements');
+
+        // Initial background floating (flowers)
+        setInterval(() => createBackgroundFloater(['🌸', '🌺', '🌼', '✨'], 50), 500);
+
+        // --- Page 1 Functions ---
+        setTimeout(() => {
+            document.getElementById('click-me').style.display = 'block';
+        }, 2000);
+
+        // --- Page 2 Functions (Floating Wishes) ---
+        function startFloatingWishes() {
+            document.getElementById('first-page').style.display = 'none';
+            document.getElementById('second-page').style.display = 'block';
+
+            // Increase background floating (adding hearts/roses)
+            setInterval(() => createBackgroundFloater(['🌸', '🌺', '🌹', '❤️', '💖', '✨'], 100), 150);
+
+            const wishes = [
+                { text: "Best wishes from Ayona", color: "color-1" },
+                { text: "Stay Long ✨", color: "color-2" },
+                { text: "Enjoy Your Day 🥳", color: "color-3" },
+                { text: "Stay Strong 💪", color: "color-4" },
+                { text: "Best of Luck 🍀", color: "color-5" }
+            ];
+
+            // Start wishes floating
+            wishes.forEach((wish, index) => {
+                setTimeout(() => {
+                    createFloatingWish(wish.text, wish.color);
+                }, index * 1000); // 1 sec gap between wishes
+            });
+
+            // Start Quiz after wishes (approx 5 sec) + 3 sec gap = 8 sec
+            setTimeout(showQuizQuestion, 8000);
+        }
+
+        function createFloatingWish(text, colorClass) {
+            const el = document.createElement('div');
+            el.className = `floating-wish ${colorClass}`;
+            el.innerText = text;
+            
+            // Random start and end positions
+            el.style.left = (Math.random() * 60 + 10) + 'vw';
+            el.style.top = (Math.random() * 60 + 20) + 'vh';
+            el.style.animation = `floatWish 5s ease-in-out forwards`;
+            
+            wishesArea.appendChild(el);
+            setTimeout(() => el.remove(), 6000); // Remove after animation
+        }
+
+        function createBackgroundFloater(symbols, countMultiplier) {
+            const floater = document.createElement('div');
+            floater.className = 'background-floater';
+            floater.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+            floater.style.left = Math.random() * 100 + 'vw';
+            floater.style.fontSize = Math.random() * 20 + 20 + 'px';
+            floater.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            floater.style.opacity = Math.random() * 0.7 + 0.3;
+            
+            bgElements.appendChild(floater);
+            setTimeout(() => floater.remove(), 5000);
+        }
+
+        // --- Quiz Functions ---
+        function showQuizQuestion() {
+            // Stop floating wishes to focus on quiz
+            wishesArea.style.display = 'none';
+
+            const quizCont = document.getElementById('quiz-container');
+            quizCont.classList.add('pop-in');
+
+            // Show options after 1 second
+            setTimeout(() => {
+                document.getElementById('options-container').style.display = 'flex';
+            }, 1000);
+        }
+
+        function handleQuizAnswer(answer) {
+            const tryAgain = document.getElementById('try-again-text');
+            const quizCont = document.getElementById('quiz-container');
+            const finalCont = document.getElementById('final-msg-container');
+            const finalText = document.getElementById('final-text');
+            const finalWishes = document.getElementById('final-wishes');
+
+            if (answer === 50 || answer === 70) {
+                tryAgain.style.display = 'block';
+                setTimeout(() => tryAgain.style.display = 'none', 1000);
+            } else if (answer === 100) {
+                // Remove Quiz
+                quizCont.classList.remove('pop-in');
+                
+                // Show "Ayyeda mone" with smile emoji
+                setTimeout(() => {
+                    finalCont.style.display = 'block';
+                    finalText.innerText = "Ayyeda mone 😊";
+                    
+                    // Show final wishes after 3 seconds
+                    setTimeout(() => {
+                        finalText.style.display = 'none';
+                        finalWishes.style.display = 'block';
+                    }, 3000);
+                }, 500); // Small gap after quiz pops out
+            }
+        }
+
+    </script>
+</body>
+</html>
